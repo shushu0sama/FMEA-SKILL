@@ -1,0 +1,73 @@
+============================================================
+FMEA质量评估报告
+============================================================
+
+总体得分: 23.0/100
+评级: Unacceptable
+状态: FAIL
+
+------------------------------------------------------------
+维度得分
+------------------------------------------------------------
+
+Structure Analysis (权重: 15%)
+  得分: 2/5
+  依据: Automated check: 1 issues found
+  发现的问题:
+    - No structure tree/block diagram provided
+
+Function Definition (权重: 15%)
+  得分: 1/5
+  依据: Automated check: 3 issues found
+  发现的问题:
+    - LQ-FM-001: Missing function
+    - LQ-FM-002: Function may not be in verb+noun format
+    - LQ-FM-003: Function may not be in verb+noun format
+
+Failure Chain Logic (权重: 20%)
+  得分: 1/5
+  依据: Automated check: 7 issues found
+  发现的问题:
+    - LQ-FM-001: Failure mode may be too vague
+    - LQ-FM-001: Missing effect
+    - LQ-FM-001: Missing cause
+    ... 以及另外 2 个问题
+
+Control Identification (权重: 15%)
+  得分: 1/5
+  依据: Automated check: 3 issues found
+  发现的问题:
+    - LQ-FM-001: No controls documented
+    - LQ-FM-002: No controls documented
+    - LQ-FM-003: No controls documented
+
+Rating Consistency (权重: 20%)
+  得分: 1/5
+  依据: Automated check: 2 issues found
+  发现的问题:
+    - LQ-FM-001: D=2 but no detection controls documented
+    - LQ-FM-003: D=1 but no detection controls documented
+
+Action Effectiveness (权重: 15%)
+  得分: 1/5
+  依据: Automated check: 4 issues found
+  发现的问题:
+    - LQ-FM-001: High/Medium AP but no action documented
+    - LQ-FM-002: Action documented but no owner assigned
+    - LQ-FM-002: Action documented but no target date
+    ... 以及另外 1 个问题
+
+------------------------------------------------------------
+改进建议
+------------------------------------------------------------
+  - FAIL: FMEA does not meet minimum quality threshold - rework required
+  - PRIORITY: Rating Consistency is critically deficient - risk prioritization unreliable
+  - PRIORITY: Failure Chain Logic is critically deficient - FMEA may be unreliable
+  - CRITICAL: Improve Structure Analysis - current score indicates major deficiencies
+  - CRITICAL: Improve Function Definition - current score indicates major deficiencies
+  - CRITICAL: Improve Failure Chain Logic - current score indicates major deficiencies
+  - CRITICAL: Improve Control Identification - current score indicates major deficiencies
+  - CRITICAL: Improve Rating Consistency - current score indicates major deficiencies
+  - CRITICAL: Improve Action Effectiveness - current score indicates major deficiencies
+
+============================================================

@@ -336,7 +336,7 @@ def main():
     parser.add_argument("--interactive", action="store_true",
                         help="Run in interactive mode")
     parser.add_argument("--type", "-t", choices=["DFMEA", "PFMEA"],
-                        default="DFMEA", help="FMEA type")
+                        default=None, help="Override FMEA type from the input file")
     parser.add_argument("--language", choices=["en", "zh"], default="en",
                         help="Human-readable output language")
 

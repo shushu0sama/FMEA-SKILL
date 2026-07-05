@@ -76,6 +76,7 @@ def get_severity_color(severity: int) -> str:
 
 def generate_html_report(fmea_data: Dict, include_quality: bool = False, language: str = "en") -> str:
     """Generate complete HTML report from FMEA data."""
+    generated_at = os.environ.get("FMEA_REPORT_GENERATED_AT") or datetime.now().strftime("%Y-%m-%d %H:%M")
     labels = {
         "en": {
             "html_lang": "en",
@@ -734,7 +735,7 @@ def generate_html_report(fmea_data: Dict, include_quality: bool = False, languag
     # Close HTML
     html += f"""
         <div class="footer">
-            <p>{labels['generated_by']} | {datetime.now().strftime("%Y-%m-%d %H:%M")}</p>
+            <p>{labels['generated_by']} | {generated_at}</p>
             <p>{labels['methodology']}</p>
         </div>
     </div>

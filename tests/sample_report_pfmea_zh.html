@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文PFMEA示例 - PCB回流焊过程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+        
+        .header-meta-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        .header-meta-item strong {
+            display: block;
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-bottom: 3px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #1a1a2e;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .summary-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .summary-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .summary-card .label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .ap-distribution {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .ap-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .ap-badge.high { background: #dc3545; }
+        .ap-badge.medium { background: #ffc107; color: #333; }
+        .ap-badge.low { background: #28a745; }
+        
+        .ap-badge .count {
+            font-size: 1.8em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: #1a1a2e;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .rating-cell {
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .severity-high { color: #dc3545; }
+        .severity-med { color: #fd7e14; }
+        .severity-low { color: #28a745; }
+        
+        .ap-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .ap-H { background: #dc3545; color: white; }
+        .ap-M { background: #ffc107; color: #333; }
+        .ap-L { background: #28a745; color: white; }
+        
+        .action-status {
+            font-size: 0.85em;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        
+        .status-complete { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-none { background: #f8d7da; color: #721c24; }
+        
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: width 0.5s;
+        }
+        
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .chart-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body { background: white; }
+            .section { box-shadow: none; border: 1px solid #ddd; }
+            .header { background: #1a1a2e; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>中文PFMEA示例 - PCB回流焊过程</h1>
+            <p>PFMEA 分析报告</p>
+            <div class="header-meta">
+                <div class="header-meta-item">
+                    <strong>项目</strong>
+                    车窗电机控制器 PCB 组装线
+                </div>
+                <div class="header-meta-item">
+                    <strong>编制人</strong>
+                    制造工程与质量团队
+                </div>
+                <div class="header-meta-item">
+                    <strong>日期</strong>
+                    2026-07-05
+                </div>
+                <div class="header-meta-item">
+                    <strong>版本</strong>
+                    0.1
+                </div>
+            </div>
+        </div>
+        
+        <div class="section"><h2>范围</h2><p>分析车窗电机控制器 PCB 的锡膏印刷、贴片、回流焊、AOI 检测和返修过程；不包含来料设计缺陷和整车装配过程。</p></div>
+        
+        <div class="section">
+            <h2>执行摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="value">7</div>
+                    <div class="label">失效模式总数</div>
+                </div>
+                <div class="summary-card">
+                    <div class="value" style="color: #dc3545;">2</div>
+                    <div class="label">安全关键项 (S>=9)</div>
+                </div>
+                <div class="summary-card">
+                    <div class="value">158</div>
+                    <div class="label">平均RPN</div>
+                </div>
+                <div class="summary-card">
+                    <div class="value">210</div>
+                    <div class="label">最高RPN</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">措施优先级 Action Priority (AP) 分布</h3>
+            <div class="ap-distribution">
+                <div class="ap-badge high">
+                    <span>高 (H)</span>
+                    <span class="count">4</span>
+                </div>
+                <div class="ap-badge medium">
+                    <span>中 (M)</span>
+                    <span class="count">2</span>
+                </div>
+                <div class="ap-badge low">
+                    <span>低 (L)</span>
+                    <span class="count">1</span>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">措施完成进度</h3>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 0%; background: #28a745;">
+                    0/7 项措施已完成 (0%)
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>失效模式分析</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>编号 ID</th>
+                            <th>功能 Function</th>
+                            <th>失效模式 Failure Mode</th>
+                            <th>失效影响 Effect</th>
+                            <th>严重度 S</th>
+                            <th>失效原因 Cause</th>
+                            <th>预防控制 Prevention Controls</th>
+                            <th>发生度 O</th>
+                            <th>探测控制 Detection Controls</th>
+                            <th>探测度 D</th>
+                            <th>RPN</th>
+                            <th>AP</th>
+                            <th>建议措施</th>
+                            <th>责任人</th>
+                            <th>目标日期</th>
+                            <th>已采取措施</th>
+                            <th>复评 S/O/D/AP</th>
+                            <th>措施状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>PF-FM-001</td>
+                            <td>控制锡膏印刷厚度，确保焊盘获得稳定焊料量</td>
+                            <td>锡膏印刷量不足</td>
+                            <td>焊点润湿面积不足，控制器在振动后可能出现间歇性开路</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>钢网开口堵塞或刮刀压力偏低</td>
+                            <td>钢网清洁频次标准化；首件印刷参数确认；刮刀压力点检</td>
+                            <td class="rating-cell">4</td>
+                            <td>SPI 体积检测；首件焊盘覆盖率确认；巡检抽样</td>
+                            <td class="rating-cell">4</td>
+                            <td class="rating-cell">128</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>增加连续三片 SPI 趋势报警，并把钢网清洁触发条件写入作业指导书</td>
+                            <td>孙工</td>
+                            <td>2026-08-10</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-002</td>
+                            <td>控制锡膏图形边界，防止相邻焊盘短接</td>
+                            <td>锡膏桥连</td>
+                            <td>回流后形成焊锡短路，控制器上电后可能损坏功率驱动器件</td>
+                            <td class="rating-cell severity-high">9</td>
+                            <td>钢网偏移、锡膏塌边或 PCB 支撑不足</td>
+                            <td>印刷机视觉对位；PCB 支撑治具确认；锡膏回温时间记录</td>
+                            <td class="rating-cell">3</td>
+                            <td>SPI 桥连规则；AOI 短路检测；ICT 上电前绝缘检查</td>
+                            <td class="rating-cell">5</td>
+                            <td class="rating-cell">135</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>对细间距器件建立独立 SPI 阈值，并增加换线后前五片全检</td>
+                            <td>钱工</td>
+                            <td>2026-08-18</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-003</td>
+                            <td>准确贴装极性器件，确保电源与传感器方向正确</td>
+                            <td>极性器件贴反</td>
+                            <td>控制器无法启动或传感信号异常，可能导致车窗升降功能失效</td>
+                            <td class="rating-cell severity-high">9</td>
+                            <td>料站方向设置错误或操作员换料确认不足</td>
+                            <td>首件极性确认；料站防错清单；换料双人复核</td>
+                            <td class="rating-cell">2</td>
+                            <td>AOI 极性识别；ICT 功能检测；EOL 通讯检查</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">108</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>为极性器件启用料站条码绑定，并锁定程序中的方向参数修改权限</td>
+                            <td>赵工</td>
+                            <td>2026-08-25</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-004</td>
+                            <td>保持回流焊温度曲线，使焊点达到规定润湿要求</td>
+                            <td>回流峰值温度不足</td>
+                            <td>形成虚焊或冷焊，车辆使用中可能出现随机掉电或电机控制中断</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>炉温区设置漂移或产品热容量变化未重新验证</td>
+                            <td>每日炉温曲线确认；换线后首件热电偶验证；设备维护点检</td>
+                            <td class="rating-cell">4</td>
+                            <td>AOI 焊点形貌检查；X-ray 抽检；功能老化测试</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">192</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>建立炉温曲线 SPC 监控，并规定产品族切换后的曲线再确认规则</td>
+                            <td>孙工</td>
+                            <td>2026-09-05</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-005</td>
+                            <td>控制回流焊氧含量，保证焊点润湿充分</td>
+                            <td>焊点润湿不良</td>
+                            <td>焊点接触电阻升高，长时间运行后控制器可能过热或功能间歇失效</td>
+                            <td class="rating-cell severity-med">7</td>
+                            <td>氮气流量不足、PCB 焊盘氧化或锡膏开封超时</td>
+                            <td>氮气流量报警；锡膏开封时间管控；来料焊盘可焊性抽检</td>
+                            <td class="rating-cell">5</td>
+                            <td>AOI 焊点润湿角检查；拉力测试抽检；失效件切片分析</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">210</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>增加锡膏开封二维码计时，并把氮气流量报警接入停线逻辑</td>
+                            <td>钱工</td>
+                            <td>2026-09-12</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-006</td>
+                            <td>识别焊接缺陷，防止不合格品流入后续测试</td>
+                            <td>AOI 程序漏检虚焊</td>
+                            <td>潜在虚焊产品流入 EOL 或客户现场，造成间歇性车窗控制故障</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>AOI 灰阶阈值设置过宽或标准样件覆盖不足</td>
+                            <td>AOI 程序评审；缺陷库维护；新产品导入阶段参数冻结</td>
+                            <td class="rating-cell">3</td>
+                            <td>AOI 复判抽查；ICT 功能测试；客户退件复盘</td>
+                            <td class="rating-cell">7</td>
+                            <td class="rating-cell">168</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>用已知虚焊样件验证 AOI 检出率，并建立每月缺陷库回归测试</td>
+                            <td>钱工</td>
+                            <td>2026-09-20</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-007</td>
+                            <td>执行返修确认，确保返修后焊点和功能恢复合格</td>
+                            <td>返修后未重新功能测试</td>
+                            <td>返修引入的热损伤或焊接异常未被发现，产品可靠性下降</td>
+                            <td class="rating-cell severity-low">6</td>
+                            <td>返修流程未强制绑定复测记录</td>
+                            <td>返修人员认证；返修工艺参数限制；返修次数标识</td>
+                            <td class="rating-cell">4</td>
+                            <td>MES 复测工站拦截；返修后 AOI 复查；EOL 功能测试</td>
+                            <td class="rating-cell">7</td>
+                            <td class="rating-cell">168</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>在 MES 中增加返修品复测强制流转，未复测禁止入库</td>
+                            <td>赵工</td>
+                            <td>2026-09-28</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>措施跟踪</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>编号 ID</th>
+                            <th>失效模式 Failure Mode</th>
+                            <th>AP</th>
+                            <th>建议措施</th>
+                            <th>责任人</th>
+                            <th>目标日期</th>
+                            <th>已采取措施</th>
+                            <th>复评 S/O/D/AP</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>PF-FM-001</td>
+                            <td>锡膏印刷量不足</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>增加连续三片 SPI 趋势报警，并把钢网清洁触发条件写入作业指导书</td>
+                            <td>孙工</td>
+                            <td>2026-08-10</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-002</td>
+                            <td>锡膏桥连</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>对细间距器件建立独立 SPI 阈值，并增加换线后前五片全检</td>
+                            <td>钱工</td>
+                            <td>2026-08-18</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-003</td>
+                            <td>极性器件贴反</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>为极性器件启用料站条码绑定，并锁定程序中的方向参数修改权限</td>
+                            <td>赵工</td>
+                            <td>2026-08-25</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-004</td>
+                            <td>回流峰值温度不足</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>建立炉温曲线 SPC 监控，并规定产品族切换后的曲线再确认规则</td>
+                            <td>孙工</td>
+                            <td>2026-09-05</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-005</td>
+                            <td>焊点润湿不良</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>增加锡膏开封二维码计时，并把氮气流量报警接入停线逻辑</td>
+                            <td>钱工</td>
+                            <td>2026-09-12</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-006</td>
+                            <td>AOI 程序漏检虚焊</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>用已知虚焊样件验证 AOI 检出率，并建立每月缺陷库回归测试</td>
+                            <td>钱工</td>
+                            <td>2026-09-20</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>PF-FM-007</td>
+                            <td>返修后未重新功能测试</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>在 MES 中增加返修品复测强制流转，未复测禁止入库</td>
+                            <td>赵工</td>
+                            <td>2026-09-28</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>由FMEA分析Skill生成 | 2026-07-05 00:00</p>
+            <p>基于AIAG-VDA FMEA方法</p>
+        </div>
+    </div>
+</body>
+</html>

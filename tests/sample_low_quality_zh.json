@@ -1,0 +1,56 @@
+{
+  "title": "低质量FMEA测试样例",
+  "fmea_type": "DFMEA",
+  "project": "故意构造的低质量样例",
+  "prepared_by": "测试",
+  "date": "2026-07-05",
+  "revision": "0.1",
+  "scope": "用于验证评分脚本能够识别明显不成熟的FMEA输入。",
+  "failure_modes": [
+    {
+      "id": "LQ-FM-001",
+      "function": "",
+      "failure_mode": "坏",
+      "effect": "",
+      "cause": "",
+      "severity": 9,
+      "occurrence": 6,
+      "detection": 2,
+      "prevention_controls": "",
+      "detection_controls": "",
+      "recommended_action": "",
+      "action_owner": "",
+      "target_date": ""
+    },
+    {
+      "id": "LQ-FM-002",
+      "function": "处理问题",
+      "failure_mode": "异常",
+      "effect": "用户不满意",
+      "cause": "",
+      "severity": 8,
+      "occurrence": 7,
+      "detection": 3,
+      "prevention_controls": "",
+      "detection_controls": "",
+      "recommended_action": "改进",
+      "action_owner": "",
+      "target_date": ""
+    },
+    {
+      "id": "LQ-FM-003",
+      "function": "完成工作",
+      "failure_mode": "故障",
+      "effect": "",
+      "cause": "设计不好",
+      "severity": 7,
+      "occurrence": 5,
+      "detection": 1,
+      "prevention_controls": "",
+      "detection_controls": "",
+      "recommended_action": "",
+      "action_owner": "",
+      "target_date": ""
+    }
+  ]
+}
