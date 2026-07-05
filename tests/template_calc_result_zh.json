@@ -1,0 +1,58 @@
+{
+  "fmea_type": "DFMEA",
+  "total_items": 1,
+  "item_analysis": [
+    {
+      "id": "ZH-FM-001",
+      "failure_mode": "描述功能如何失效",
+      "severity": 7,
+      "occurrence": 4,
+      "detection": 5,
+      "rpn": 140,
+      "action_priority": "M",
+      "ap_description": "应制定改进措施，或说明当前控制充分的理由",
+      "is_safety_critical": false,
+      "revised_rpn": null,
+      "revised_ap": null,
+      "rpn_reduction": null,
+      "requires_action": true,
+      "has_action": true
+    }
+  ],
+  "summary": {
+    "total_failure_modes": 1,
+    "action_priority_distribution": {
+      "H": 0,
+      "M": 1,
+      "L": 0
+    },
+    "rpn_statistics": {
+      "minimum": 140,
+      "maximum": 140,
+      "average": 140.0
+    },
+    "safety_critical_count": 0,
+    "high_rpn_count": 0,
+    "items_requiring_action": 1,
+    "items_with_actions": 1,
+    "action_coverage_percent": 100.0,
+    "top_risks": [
+      {
+        "id": "ZH-FM-001",
+        "failure_mode": "描述功能如何失效",
+        "severity": 7,
+        "occurrence": 4,
+        "detection": 5,
+        "rpn": 140,
+        "action_priority": "M",
+        "ap_description": "应制定改进措施，或说明当前控制充分的理由",
+        "is_safety_critical": false,
+        "revised_rpn": null,
+        "revised_ap": null,
+        "rpn_reduction": null,
+        "requires_action": true,
+        "has_action": true
+      }
+    ]
+  }
+}

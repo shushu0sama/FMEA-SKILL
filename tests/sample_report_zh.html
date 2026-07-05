@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文DFMEA示例 - 车窗电机控制器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+        
+        .header-meta-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        .header-meta-item strong {
+            display: block;
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-bottom: 3px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #1a1a2e;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .summary-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .summary-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .summary-card .label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .ap-distribution {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .ap-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .ap-badge.high { background: #dc3545; }
+        .ap-badge.medium { background: #ffc107; color: #333; }
+        .ap-badge.low { background: #28a745; }
+        
+        .ap-badge .count {
+            font-size: 1.8em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: #1a1a2e;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .rating-cell {
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .severity-high { color: #dc3545; }
+        .severity-med { color: #fd7e14; }
+        .severity-low { color: #28a745; }
+        
+        .ap-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .ap-H { background: #dc3545; color: white; }
+        .ap-M { background: #ffc107; color: #333; }
+        .ap-L { background: #28a745; color: white; }
+        
+        .action-status {
+            font-size: 0.85em;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        
+        .status-complete { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-none { background: #f8d7da; color: #721c24; }
+        
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: width 0.5s;
+        }
+        
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .chart-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body { background: white; }
+            .section { box-shadow: none; border: 1px solid #ddd; }
+            .header { background: #1a1a2e; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>中文DFMEA示例 - 车窗电机控制器</h1>
+            <p>DFMEA 分析报告</p>
+            <div class="header-meta">
+                <div class="header-meta-item">
+                    <strong>项目</strong>
+                    新能源车型平台
+                </div>
+                <div class="header-meta-item">
+                    <strong>编制人</strong>
+                    质量与研发联合团队
+                </div>
+                <div class="header-meta-item">
+                    <strong>日期</strong>
+                    2026-07-05
+                </div>
+                <div class="header-meta-item">
+                    <strong>版本</strong>
+                    0.1
+                </div>
+            </div>
+        </div>
+        
+        <div class="section"><h2>范围</h2><p>分析车窗电机控制器的速度控制、过流保护和热保护功能；不包括车窗升降机构和开关总成。</p></div>
+        
+        <div class="section">
+            <h2>执行摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="value">15</div>
+                    <div class="label">失效模式总数</div>
+                </div>
+                <div class="summary-card">
+                    <div class="value" style="color: #dc3545;">2</div>
+                    <div class="label">安全关键项 (S>=9)</div>
+                </div>
+                <div class="summary-card">
+                    <div class="value">134</div>
+                    <div class="label">平均RPN</div>
+                </div>
+                <div class="summary-card">
+                    <div class="value">240</div>
+                    <div class="label">最高RPN</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">措施优先级 Action Priority (AP) 分布</h3>
+            <div class="ap-distribution">
+                <div class="ap-badge high">
+                    <span>高 (H)</span>
+                    <span class="count">3</span>
+                </div>
+                <div class="ap-badge medium">
+                    <span>中 (M)</span>
+                    <span class="count">6</span>
+                </div>
+                <div class="ap-badge low">
+                    <span>低 (L)</span>
+                    <span class="count">6</span>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">措施完成进度</h3>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 20%; background: #28a745;">
+                    3/15 项措施已完成 (20%)
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>失效模式分析</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>编号 ID</th>
+                            <th>功能 Function</th>
+                            <th>失效模式 Failure Mode</th>
+                            <th>失效影响 Effect</th>
+                            <th>严重度 S</th>
+                            <th>失效原因 Cause</th>
+                            <th>预防控制 Prevention Controls</th>
+                            <th>发生度 O</th>
+                            <th>探测控制 Detection Controls</th>
+                            <th>探测度 D</th>
+                            <th>RPN</th>
+                            <th>AP</th>
+                            <th>建议措施</th>
+                            <th>责任人</th>
+                            <th>目标日期</th>
+                            <th>已采取措施</th>
+                            <th>复评 S/O/D/AP</th>
+                            <th>措施状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>ZH-FM-001</td>
+                            <td>控制电机转速，使车窗按指令平稳升降</td>
+                            <td>电机无法转动</td>
+                            <td>车窗无法升降，用户无法关闭车窗，车辆防盗和防雨能力下降</td>
+                            <td class="rating-cell severity-med">7</td>
+                            <td>功率MOSFET开路导致驱动电流中断</td>
+                            <td>功率器件降额设计；电路热仿真；供应商规格评审</td>
+                            <td class="rating-cell">4</td>
+                            <td>台架功能测试；端到端电流监测；EOL功能测试</td>
+                            <td class="rating-cell">4</td>
+                            <td class="rating-cell">112</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>增加功率器件开路诊断，并在控制软件中记录故障码</td>
+                            <td>张工</td>
+                            <td>2026-08-15</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-002</td>
+                            <td>限制堵转电流，防止线束和电机过热</td>
+                            <td>过流保护未触发</td>
+                            <td>电机或线束可能过热，存在损坏和安全风险</td>
+                            <td class="rating-cell severity-high">9</td>
+                            <td>电流采样电阻漂移导致采样值偏低</td>
+                            <td>采样电阻选用低温漂规格；电路设计评审；供应商PPAP审核</td>
+                            <td class="rating-cell">3</td>
+                            <td>软件诊断阈值检查；高低温台架试验；生产端采样精度测试</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">162</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>增加双阈值合理性诊断，并在DV试验中加入电阻漂移边界用例</td>
+                            <td>李工</td>
+                            <td>2026-08-30</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-003</td>
+                            <td>监测控制器温度，并在过温前降低输出</td>
+                            <td>温度读数间歇性丢失</td>
+                            <td>控制器可能无法及时降额，用户感知为车窗升降中断或速度异常</td>
+                            <td class="rating-cell severity-low">6</td>
+                            <td>温度传感器焊点在振动下间歇开路</td>
+                            <td>焊盘结构设计评审；振动工况设计验证</td>
+                            <td class="rating-cell">5</td>
+                            <td>温度信号合理性诊断；振动后功能复测</td>
+                            <td class="rating-cell">5</td>
+                            <td class="rating-cell">150</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>优化焊盘结构并增加温度信号掉线诊断去抖逻辑</td>
+                            <td>张工</td>
+                            <td>2026-09-10</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-004</td>
+                            <td>提供稳定的控制器供电，保证电机驱动和诊断逻辑正常运行</td>
+                            <td>控制器低压复位</td>
+                            <td>车窗升降过程中停止，用户需要重复操作，极端情况下车窗停在半开位置</td>
+                            <td class="rating-cell severity-low">6</td>
+                            <td>电源滤波电容容量衰减导致瞬态压降过大</td>
+                            <td>电容寿命降额设计；负载突变仿真；供应商寿命数据评审</td>
+                            <td class="rating-cell">4</td>
+                            <td>低压复位计数诊断；冷启动和负载突变台架测试</td>
+                            <td class="rating-cell">5</td>
+                            <td class="rating-cell">120</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>增加电源保持时间验证，并将低压复位计数纳入故障快照数据</td>
+                            <td>张工</td>
+                            <td>2026-09-20</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-005</td>
+                            <td>控制电机转向，使车窗按升降命令运动到目标方向</td>
+                            <td>电机转向与命令相反</td>
+                            <td>车窗执行反向动作，用户可能无法及时关闭车窗，客户强烈不满</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>H桥驱动相序在软件配置中写反</td>
+                            <td>软件配置评审；代码静态检查；相序参数双人复核</td>
+                            <td class="rating-cell">2</td>
+                            <td>台架方向一致性测试；EOL升降方向测试</td>
+                            <td class="rating-cell">3</td>
+                            <td class="rating-cell">48</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>在软件启动自检中增加方向命令与霍尔反馈一致性检查</td>
+                            <td>李工</td>
+                            <td>2026-09-25</td>
+                            <td>已加入方向一致性自动化测试用例</td>
+                            <td>8/1/2/L</td>
+                            <td><span class="action-status status-complete">已完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-006</td>
+                            <td>检测堵转状态，并在规定时间内停止输出</td>
+                            <td>堵转检测延迟</td>
+                            <td>电机持续受力时间过长，可能导致电机过热和机构磨损</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>软件滤波时间常数设置过大</td>
+                            <td>堵转算法需求评审；仿真覆盖不同玻璃阻力工况</td>
+                            <td class="rating-cell">5</td>
+                            <td>堵转台架测试；软件单元测试；系统集成测试</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">240</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>重新标定滤波时间常数，并增加低温高阻力堵转边界测试</td>
+                            <td>李工</td>
+                            <td>2026-10-10</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-007</td>
+                            <td>限制电机输出力，降低夹伤风险</td>
+                            <td>防夹功能未触发</td>
+                            <td>可能造成用户夹伤，涉及安全风险和法规符合性风险</td>
+                            <td class="rating-cell severity-high">10</td>
+                            <td>电流阈值标定过高导致阻力变化未被识别</td>
+                            <td>防夹法规需求评审；标定流程管控；标定数据版本管理</td>
+                            <td class="rating-cell">2</td>
+                            <td>防夹力测试；整车法规试验；标定数据CRC校验</td>
+                            <td class="rating-cell">7</td>
+                            <td class="rating-cell">140</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>增加防夹阈值独立评审，并建立法规边界样件确认流程</td>
+                            <td>王工</td>
+                            <td>2026-10-20</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-008</td>
+                            <td>记录关键故障码，支持售后诊断和问题追溯</td>
+                            <td>故障码未保存</td>
+                            <td>售后无法定位间歇故障，问题复现困难，维修时间增加</td>
+                            <td class="rating-cell severity-low">5</td>
+                            <td>非易失存储写入次数保护策略过于保守</td>
+                            <td>诊断需求评审；存储寿命预算；故障优先级定义</td>
+                            <td class="rating-cell">6</td>
+                            <td>诊断服务测试；掉电保持测试；故障注入测试</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">180</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>按故障严重度分级调整写入策略，并增加掉电瞬间保存测试</td>
+                            <td>李工</td>
+                            <td>2026-10-05</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-009</td>
+                            <td>保持LIN通信稳定，接收车身控制器的升降命令</td>
+                            <td>LIN通信间歇中断</td>
+                            <td>车窗命令响应延迟或无响应，用户感知为功能偶发失效</td>
+                            <td class="rating-cell severity-low">6</td>
+                            <td>连接器端子接触电阻在振动下升高</td>
+                            <td>端子保持力规格；连接器振动设计验证；镀层规格评审</td>
+                            <td class="rating-cell">5</td>
+                            <td>LIN错误计数监测；振动通信测试；EOL通信测试</td>
+                            <td class="rating-cell">5</td>
+                            <td class="rating-cell">150</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>提高端子保持力要求，并增加振动中通信误码率判定标准</td>
+                            <td>张工</td>
+                            <td>2026-10-15</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-010</td>
+                            <td>抑制电磁干扰，保证控制器和周边系统兼容</td>
+                            <td>传导发射超标</td>
+                            <td>可能干扰车身网络或收音系统，导致客户抱怨或认证失败</td>
+                            <td class="rating-cell severity-med">7</td>
+                            <td>MOSFET开关沿过快且滤波网络裕量不足</td>
+                            <td>EMC设计评审；开关速度仿真；滤波器参数降额</td>
+                            <td class="rating-cell">4</td>
+                            <td>预一致性EMC测试；整车EMC验证</td>
+                            <td class="rating-cell">4</td>
+                            <td class="rating-cell">112</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>优化栅极电阻和滤波网络，并增加设计阶段预扫频测试</td>
+                            <td>张工</td>
+                            <td>2026-09-30</td>
+                            <td>已调整栅极电阻并完成预扫频验证</td>
+                            <td>7/3/3/L</td>
+                            <td><span class="action-status status-complete">已完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-011</td>
+                            <td>保护控制器免受反接电源损坏</td>
+                            <td>反接保护失效</td>
+                            <td>控制器永久损坏，车窗无法工作，可能造成保险丝熔断</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>反接保护MOSFET耐压选型不足</td>
+                            <td>器件耐压降额规范；反接工况设计评审</td>
+                            <td class="rating-cell">2</td>
+                            <td>反接台架试验；来料规格核对</td>
+                            <td class="rating-cell">5</td>
+                            <td class="rating-cell">80</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>提高反接保护器件耐压等级，并加入极限电压反接试验</td>
+                            <td>张工</td>
+                            <td>2026-09-18</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-012</td>
+                            <td>保持壳体密封，防止水汽进入控制器内部</td>
+                            <td>壳体进水</td>
+                            <td>PCB腐蚀或短路，车窗功能失效，可能产生间歇性故障</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>密封圈压缩量不足且装配公差叠加不利</td>
+                            <td>密封圈压缩量公差分析；壳体结构设计评审；供应商材料验证</td>
+                            <td class="rating-cell">4</td>
+                            <td>IP等级试验；冷热冲击后淋雨试验；气密抽检</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">192</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>增加二道密封筋，并将气密测试频次在量产爬坡期提高到100%</td>
+                            <td>王工</td>
+                            <td>2026-10-30</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-013</td>
+                            <td>保持控制软件任务调度稳定，按周期执行控制和诊断</td>
+                            <td>控制任务超时</td>
+                            <td>车窗运动不平顺或控制器复位，用户感知为顿挫或中断</td>
+                            <td class="rating-cell severity-low">6</td>
+                            <td>诊断任务在高负载场景占用CPU时间过长</td>
+                            <td>软件架构评审；任务负载预算；静态复杂度检查</td>
+                            <td class="rating-cell">4</td>
+                            <td>运行时看门狗；CPU负载测试；长稳测试</td>
+                            <td class="rating-cell">4</td>
+                            <td class="rating-cell">96</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>拆分诊断任务并增加CPU负载上限监控</td>
+                            <td>李工</td>
+                            <td>2026-10-12</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-014</td>
+                            <td>保持霍尔传感器信号可信，用于速度和位置估算</td>
+                            <td>霍尔信号卡滞</td>
+                            <td>位置估算错误，车窗可能停止在错误位置或触发误诊断</td>
+                            <td class="rating-cell severity-med">7</td>
+                            <td>霍尔传感器受磁场干扰输出固定电平</td>
+                            <td>磁路布局评审；传感器抗干扰规格；线束走向规范</td>
+                            <td class="rating-cell">3</td>
+                            <td>霍尔脉冲合理性诊断；磁场干扰台架测试</td>
+                            <td class="rating-cell">6</td>
+                            <td class="rating-cell">126</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>增加双通道信号一致性检查，并补充外部磁场干扰试验</td>
+                            <td>张工</td>
+                            <td>2026-11-05</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">待完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-015</td>
+                            <td>保持生产参数正确写入，保证控制器按车型配置运行</td>
+                            <td>车型参数写入错误</td>
+                            <td>车窗行程、速度或防夹阈值与车型不匹配，可能导致功能异常</td>
+                            <td class="rating-cell severity-med">8</td>
+                            <td>生产刷写工位选择了错误的参数文件</td>
+                            <td>参数文件版本管控；工位条码绑定；刷写流程防错</td>
+                            <td class="rating-cell">3</td>
+                            <td>EOL参数读取校验；车型条码与软件配置一致性检查</td>
+                            <td class="rating-cell">4</td>
+                            <td class="rating-cell">96</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>增加参数文件数字签名校验，并禁止人工选择车型参数</td>
+                            <td>王工</td>
+                            <td>2026-09-28</td>
+                            <td>已实现条码自动匹配，数字签名校验开发中</td>
+                            <td>8/2/2/L</td>
+                            <td><span class="action-status status-complete">已完成</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>措施跟踪</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>编号 ID</th>
+                            <th>失效模式 Failure Mode</th>
+                            <th>AP</th>
+                            <th>建议措施</th>
+                            <th>责任人</th>
+                            <th>目标日期</th>
+                            <th>已采取措施</th>
+                            <th>复评 S/O/D/AP</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>ZH-FM-001</td>
+                            <td>电机无法转动</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>增加功率器件开路诊断，并在控制软件中记录故障码</td>
+                            <td>张工</td>
+                            <td>2026-08-15</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-002</td>
+                            <td>过流保护未触发</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>增加双阈值合理性诊断，并在DV试验中加入电阻漂移边界用例</td>
+                            <td>李工</td>
+                            <td>2026-08-30</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-003</td>
+                            <td>温度读数间歇性丢失</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>优化焊盘结构并增加温度信号掉线诊断去抖逻辑</td>
+                            <td>张工</td>
+                            <td>2026-09-10</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-004</td>
+                            <td>控制器低压复位</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>增加电源保持时间验证，并将低压复位计数纳入故障快照数据</td>
+                            <td>张工</td>
+                            <td>2026-09-20</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-005</td>
+                            <td>电机转向与命令相反</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>在软件启动自检中增加方向命令与霍尔反馈一致性检查</td>
+                            <td>李工</td>
+                            <td>2026-09-25</td>
+                            <td>已加入方向一致性自动化测试用例</td>
+                            <td>8/1/2/L</td>
+                            <td><span class="action-status status-complete">已完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-006</td>
+                            <td>堵转检测延迟</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>重新标定滤波时间常数，并增加低温高阻力堵转边界测试</td>
+                            <td>李工</td>
+                            <td>2026-10-10</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-007</td>
+                            <td>防夹功能未触发</td>
+                            <td><span class="ap-indicator ap-H">H</span></td>
+                            <td>增加防夹阈值独立评审，并建立法规边界样件确认流程</td>
+                            <td>王工</td>
+                            <td>2026-10-20</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-008</td>
+                            <td>故障码未保存</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>按故障严重度分级调整写入策略，并增加掉电瞬间保存测试</td>
+                            <td>李工</td>
+                            <td>2026-10-05</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-009</td>
+                            <td>LIN通信间歇中断</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>提高端子保持力要求，并增加振动中通信误码率判定标准</td>
+                            <td>张工</td>
+                            <td>2026-10-15</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-010</td>
+                            <td>传导发射超标</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>优化栅极电阻和滤波网络，并增加设计阶段预扫频测试</td>
+                            <td>张工</td>
+                            <td>2026-09-30</td>
+                            <td>已调整栅极电阻并完成预扫频验证</td>
+                            <td>7/3/3/L</td>
+                            <td><span class="action-status status-complete">已完成</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-011</td>
+                            <td>反接保护失效</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>提高反接保护器件耐压等级，并加入极限电压反接试验</td>
+                            <td>张工</td>
+                            <td>2026-09-18</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-012</td>
+                            <td>壳体进水</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>增加二道密封筋，并将气密测试频次在量产爬坡期提高到100%</td>
+                            <td>王工</td>
+                            <td>2026-10-30</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-013</td>
+                            <td>控制任务超时</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>拆分诊断任务并增加CPU负载上限监控</td>
+                            <td>李工</td>
+                            <td>2026-10-12</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-014</td>
+                            <td>霍尔信号卡滞</td>
+                            <td><span class="ap-indicator ap-M">M</span></td>
+                            <td>增加双通道信号一致性检查，并补充外部磁场干扰试验</td>
+                            <td>张工</td>
+                            <td>2026-11-05</td>
+                            <td></td>
+                            <td>未复评</td>
+                            <td><span class="action-status status-pending">未关闭</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>ZH-FM-015</td>
+                            <td>车型参数写入错误</td>
+                            <td><span class="ap-indicator ap-L">L</span></td>
+                            <td>增加参数文件数字签名校验，并禁止人工选择车型参数</td>
+                            <td>王工</td>
+                            <td>2026-09-28</td>
+                            <td>已实现条码自动匹配，数字签名校验开发中</td>
+                            <td>8/2/2/L</td>
+                            <td><span class="action-status status-complete">已完成</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>由FMEA分析Skill生成 | 2026-07-05 21:17</p>
+            <p>基于AIAG-VDA FMEA方法</p>
+        </div>
+    </div>
+</body>
+</html>

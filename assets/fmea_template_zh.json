@@ -1,0 +1,41 @@
+{
+  "title": "中文FMEA模板",
+  "fmea_type": "DFMEA",
+  "project": "项目名称",
+  "prepared_by": "编制团队",
+  "date": "2026-07-05",
+  "revision": "0.1",
+  "scope": "说明分析范围、包含项和排除项。",
+  "structure_tree": {
+    "system": "系统名称",
+    "subsystem": "子系统或焦点元素",
+    "components": [
+      "组件或过程步骤1",
+      "组件或过程步骤2"
+    ]
+  },
+  "team": [
+    {"name": "姓名", "role": "角色"}
+  ],
+  "failure_modes": [
+    {
+      "id": "ZH-FM-001",
+      "function": "用动词+名词描述功能，并连接到要求",
+      "failure_mode": "描述功能如何失效",
+      "effect": "描述对上一级、客户、安全或法规的失效影响",
+      "cause": "描述失效原因，不要写成影响",
+      "severity": 7,
+      "occurrence": 4,
+      "detection": 5,
+      "prevention_controls": "列出现行预防控制，影响O",
+      "detection_controls": "列出现行探测控制，影响D",
+      "recommended_action": "针对H/M AP项目填写具体建议措施",
+      "action_owner": "责任人",
+      "target_date": "2026-08-30",
+      "action_taken": "",
+      "revised_severity": null,
+      "revised_occurrence": null,
+      "revised_detection": null
+    }
+  ]
+}
